@@ -4,7 +4,7 @@
 
 ## Đây là gì
 Web app cá nhân, **một file `index.html`** (HTML + CSS + JS thuần, không build), do vợ của chủ repo dùng để quản lý hợp đồng, nhà thầu, thanh toán.
-- Chạy trên GitHub Pages: `https://dungnt12384-ntd.github.io/hopdong/` (nhánh `main`, tự cập nhật 1–2 phút sau khi push).
+- Chạy trên GitHub Pages: `https://hopdong.dungsi.io.vn/` (nhánh `main`, tự cập nhật 1–2 phút sau khi push). Tên miền khai bằng file `CNAME` ở gốc repo (không xóa; `quay-lai.ps1` hoàn tác commit thêm file này sẽ mất tên miền) và bản ghi CNAME ở Cloudflare (DNS only). Địa chỉ `dungnt12384-ntd.github.io/hopdong/` tự chuyển sang địa chỉ này (từ 29/11/2026).
 - Dùng trên máy tính (Chrome/Edge) và điện thoại (cài PWA: `manifest.webmanifest`, `sw.js`, `icon-*.png`).
 - `huong-dan-quy-trinh.html`: tài liệu hướng dẫn quy trình cho người dùng (tiếng Việt).
 
@@ -15,7 +15,7 @@ Web app cá nhân, **một file `index.html`** (HTML + CSS + JS thuần, không 
 - Mỗi thay đổi gọi `save()` → `syncNow()` ghi ngay lên Drive; đồng bộ lại mỗi ~20 giây và khi trang lấy lại focus.
 - Khi chạy ở `localhost`/`127.0.0.1`, app tự dùng thư mục **`QuanLyHopDong-Test`** (xem `GCFG.folder`) để không đụng dữ liệu thật.
 - Phiên Google giữ trong `sessionStorage` (`hd_tok`, tối đa 1 giờ) để F5 không phải đăng nhập lại; khóa mã hóa có thể "Ghi nhớ" trong IndexedDB (khóa không xuất được).
-- Client ID OAuth nằm trong `GCFG` (công khai theo thiết kế). **Không dùng client secret.** Các origin được phép: `https://dungnt12384-ntd.github.io` và `http://localhost:8765`. Ứng dụng Google ở chế độ Testing, chỉ tài khoản trong danh sách Test users đăng nhập được.
+- Client ID OAuth nằm trong `GCFG` (công khai theo thiết kế). **Không dùng client secret.** Các origin được phép: `https://hopdong.dungsi.io.vn`, `https://dungnt12384-ntd.github.io` và `http://localhost:8765`. Ứng dụng Google ở chế độ Testing, chỉ tài khoản trong danh sách Test users đăng nhập được.
 
 ## Cấu trúc code chính trong `index.html`
 - Trạng thái `S` gồm `vendors, contracts, payments, log, settings, tomb`; gộp theo từng bản ghi (`mergeData`, `stamp`, `snap`, `canon`).
